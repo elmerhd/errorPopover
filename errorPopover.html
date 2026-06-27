@@ -1,0 +1,55 @@
+<template>
+    <div class="anchor-container">
+        <lightning-icon
+            if:true={showErrorIcon}
+            icon-name="utility:error"
+            size="small"
+            variant="error"
+            class="anchor-icon"
+            onclick={handleToggle}
+        ></lightning-icon>
+
+        <template if:true={isOpen}>
+            <div
+                class="slds-popover slds-popover_error slds-nubbin_bottom popover"
+                role="alert"
+            >
+                <header class="slds-popover__header">
+                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                        <div class="slds-media slds-media_center">
+                            <lightning-icon
+                                icon-name="utility:error"
+                                size="small"
+                                class="slds-m-right_small"
+                            ></lightning-icon>
+
+                            <h2 class="slds-text-heading_small">
+                                <strong>{title}</strong>
+                            </h2>
+                        </div>
+
+                        <button
+                            class="slds-button slds-button_icon"
+                            onclick={handleClose}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                size="x-small"
+                            ></lightning-icon>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="slds-popover__body">
+                    <p>{messageBody}</p>
+
+                    <ul class="slds-list_dotted slds-m-left_medium slds-m-top_small">
+                        <template for:each={errors} for:item="err">
+                            <li key={err}>{err}</li>
+                        </template>
+                    </ul>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

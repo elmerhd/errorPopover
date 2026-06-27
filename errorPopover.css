@@ -1,0 +1,18 @@
+.anchor-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.anchor-icon {
+    cursor: hand;
+}
+
+.popover {
+    position: absolute;
+    bottom: 140%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    min-width: 260px;
+}
